@@ -10,7 +10,6 @@ public final class DatabaseConfig {
     private static final String DEFAULT_URL =
             "jdbc:mysql://localhost:3306/smart_campus_parking?serverTimezone=Asia/Jerusalem&useSSL=false&allowPublicKeyRetrieval=true";
     private static final String DEFAULT_USER = "root";
-    private static final String DEFAULT_PASSWORD = "1234";
 
     private DatabaseConfig() {
     }
@@ -24,6 +23,10 @@ public final class DatabaseConfig {
     }
 
     public static String getPassword() {
-        return System.getenv().getOrDefault("DB_PASSWORD", DEFAULT_PASSWORD);
+        String password = System.getenv("DB_PASSWORD");
+        if (password == null || password.isBlank()) {
+            throw new IllegalStateException("DB_PASSWORD environment variable is not set");
+        }
+        return password;
     }
 }
